@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; font: 13px system-ui, sans-serif; margin: 12px; background: #202124; color: #e8eaed; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  header img { width: 32px; height: 32px; }
+  h1 { font-size: 15px; margin: 0; }
+  p { margin: 4px 0 10px; color: #9aa0a6; }
+  label { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  button { width: 100%; margin-top: 10px; padding: 9px; border: 0; border-radius: 6px; background: #34a853; color: #202124; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; white-space: pre-wrap; line-height: 1.4; }
+  .err { color: #f28b82; }
+  .ok { color: #81c995; }
+</style>
+</head>
+<body>
+  <header><img src="icons/icon32.png" alt=""><h1>Classroom Export</h1></header>
+  <p>Saves the open class as one zip in Downloads/Classroom Export.</p>
+  <label><input type="checkbox" id="classwork" checked> Classwork (lectures, assignments)</label>
+  <label><input type="checkbox" id="posts" checked> Stream posts (syllabus, notices)</label>
+  <label><input type="checkbox" id="files" checked> Include attached files (PDFs, slides…)</label>
+  <button id="go">Export this class</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
