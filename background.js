@@ -57,13 +57,11 @@ async function run(tabId, opts) {
     const base = `https://classroom.google.com${prefix}`;
 
     let cw = null, st = null;
-    if (opts.lectures || opts.assignments) {
+    if (opts.lectures || opts.books || opts.assignments) {
       log("Reading Classwork…");
       await openInTab(tabId, `${base}/w/${courseId}/t/all`);
       cw = await collect(tabId, "classwork");
-      // Materials are lectures; everything else (assignments, quizzes,
-      // questions) counts as assignments. Drop whichever wasn't ticked.
-      cw.items = cw.items.filter((it) => (/material/i.test(it.type) ? opts.lectures : opts.assignments));
+      cw.items = cw.items.filter((it) => opts[classworkKind(it)]);
     }
     if (opts.posts) {
       log("Reading Stream posts…");

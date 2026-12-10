@@ -10,7 +10,7 @@ function show(s) {
 chrome.storage.local.get(["status", "opts"], ({ status, opts }) => {
   show(status);
   // Remember the last choice of checkboxes.
-  if (opts) for (const k of ["lectures", "assignments", "posts", "files"]) if (k in opts) $(k).checked = opts[k];
+  if (opts) for (const k of ["lectures", "books", "assignments", "posts", "files"]) if (k in opts) $(k).checked = opts[k];
 });
 chrome.storage.onChanged.addListener((c) => c.status && show(c.status.newValue));
 
@@ -22,11 +22,15 @@ $("go").onclick = async () => {
   }
   const opts = {
     lectures: $("lectures").checked,
+    books: $("books").checked,
     assignments: $("assignments").checked,
     posts: $("posts").checked,
     files: $("files").checked,
   };
-  if (!opts.lectures && !opts.assignments && !opts.posts) { show({ error: "Tick at least one of lectures, assignments or posts." }); return; }
+  if (!opts.lectures && !opts.books && !opts.assignments && !opts.posts) {
+    show({ error: "Tick at least one of lectures, books, assignments or posts." });
+    return;
+  }
   chrome.storage.local.set({ opts });
   show({ running: true, at: Date.now(), msg: "Starting… The tab will switch between Classwork and Stream, then a Classroom Export tab opens and saves the zip. You can close this popup." });
   const r = await chrome.runtime.sendMessage({ type: "start", tabId: tab.id, opts });

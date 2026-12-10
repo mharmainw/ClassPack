@@ -41,6 +41,16 @@ function downloadUrl(href, authuser) {
   return null;
 }
 
+// Which popup checkbox a classwork item belongs to. Anything in a topic named
+// like "Books" / "Textbook" is a book, anything in an "Assignments" topic is an
+// assignment; other materials are lectures; the rest (assignments, quizzes,
+// questions) are assignments.
+function classworkKind(it) {
+  if (/\b(text)?books?\b/i.test(it.topic || "")) return "books";
+  if (/\bassignments?\b/i.test(it.topic || "")) return "assignments";
+  return /material/i.test(it.type || "") ? "lectures" : "assignments";
+}
+
 // ---------- markdown ----------
 
 function attachmentLines(atts, files) {
@@ -96,5 +106,5 @@ function readme(course, cw, st, files) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { clean, courseIdFrom, authuserFrom, downloadUrl, classworkMd, postsMd, readme };
+  module.exports = { clean, courseIdFrom, authuserFrom, downloadUrl, classworkKind, classworkMd, postsMd, readme };
 }
